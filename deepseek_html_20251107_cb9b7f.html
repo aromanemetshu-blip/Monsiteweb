@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crée ton site e-commerce adapté au marché africain</title>
+    <style>
+        /* RESET ET VARIABLES */
+        :root {
+            --primary: #2c5530;
+            --primary-light: #4a7c59;
+            --secondary: #d4af37;
+            --accent: #e8c872;
+            --text: #2d3748;
+            --text-light: #718096;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* HEADER HERO BANNER - PLUS COURT */
+        .hero {
+            background: 
+                linear-gradient(135deg, rgba(44, 85, 48, 0.95) 0%, rgba(74, 124, 89, 0.95) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><pattern id="african" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40,0 L80,40 L40,80 L0,40 Z" fill="%23d4af37" opacity="0.15"/><circle cx="40" cy="40" r="15" fill="%23e8c872" opacity="0.1"/><path d="M20,20 L60,20 L60,60 L20,60 Z" fill="%23ffffff" opacity="0.05"/></pattern></defs><rect width="400" height="400" fill="url(%23african)"/></svg>');
+            color: white;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 3rem 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(232, 200, 114, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6);
+            background: #e8c872;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-bg {
+            background: 
+                linear-gradient(135deg, rgba(247, 250, 252, 0.98) 0%, rgba(237, 242, 247, 0.98) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><defs><pattern id="pattern-light" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="8" fill="%232c5530" opacity="0.08"/><path d="M15,15 L45,15 L45,45 L15,45 Z" fill="%23d4af37" opacity="0.05"/><path d="M30,0 L60,30 L30,60 L0,30 Z" fill="%234a7c59" opacity="0.03"/></pattern></defs><rect width="300" height="300" fill="url(%23pattern-light)"/></svg>');
+        }
+
+        .section-dark {
+            background: 
+                linear-gradient(135deg, rgba(44, 85, 48, 0.97) 0%, rgba(74, 124, 89, 0.97) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><defs><pattern id="pattern-dark" x="0" y="0" width="75" height="75" patternUnits="userSpaceOnUse"><circle cx="37.5" cy="37.5" r="12" fill="%23d4af37" opacity="0.12"/><path d="M18.75,18.75 L56.25,18.75 L56.25,56.25 L18.75,56.25 Z" fill="%23e8c872" opacity="0.08"/><path d="M37.5,0 L75,37.5 L37.5,75 L0,37.5 Z" fill="%23ffffff" opacity="0.05"/></pattern></defs><rect width="300" height="300" fill="url(%23pattern-dark)"/></svg>');
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .section-dark .section-title {
+            color: white;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-dark .section-subtitle {
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* POURQUOI SECTION */
+        .pourquoi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .pourquoi-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .pourquoi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .pourquoi-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* FONCTIONNEMENT SECTION */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .step-number {
+            background: var(--secondary);
+            color: var(--dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* AVANTAGES SECTION - ICÔNES 3D */
+        .avantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .avantage-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--secondary);
+        }
+
+        .avantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .avantage-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 20px rgba(44, 85, 48, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: var(--transition);
+        }
+
+        .avantage-card:hover .avantage-icon {
+            transform: translateY(-5px) rotateY(10deg);
+            box-shadow: 
+                0 15px 25px rgba(44, 85, 48, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .avantage-icon::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            pointer-events: none;
+        }
+
+        .avantage-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .avantage-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* PACKS SECTION */
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pack-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .pack-card.featured {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid var(--secondary);
+        }
+
+        .pack-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .pack-name {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .pack-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .pack-price-cfa {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .pack-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .pack-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .pack-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pack-features li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* PROJET SECTION */
+        .project-link {
+            display: block;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+        }
+
+        .carousel {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            z-index: 10;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .indicator.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .temoignages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .temoignage {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary);
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .temoignage:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .temoignage::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .temoignage-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        .temoignage-auteur {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* FORMULAIRE */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem 2.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .phone-group {
+            display: flex;
+            gap: 0;
+        }
+
+        .country-code {
+            flex: 0 0 140px;
+            border-radius: 8px 0 0 8px;
+            border-right: none;
+        }
+
+        .phone-number {
+            flex: 1;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 1.3rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-button:hover {
+            background: #e8c872;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #128C7E;
+        }
+
+        /* RESPONSIVE AMÉLIORÉ */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-item img {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 60vh;
+                padding: 2rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .carousel-item img {
+                height: 300px;
+            }
+
+            .form-container {
+                padding: 2.5rem 2rem;
+            }
+
+            .phone-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .country-code, .phone-number {
+                border-radius: 8px;
+                flex: none;
+            }
+
+            /* Désactiver les animations 3D sur mobile */
+            .avantage-card:hover .avantage-icon {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 50vh;
+                padding: 1.5rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .carousel-item img {
+                height: 250px;
+            }
+
+            .carousel-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .pourquoi-grid,
+            .avantages-grid,
+            .packs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 TRANSFORMEZ VOTRE BUSINESS</div>
+            <h1>Crée ton site e-commerce adapté au marché africain</h1>
+            <p>Vendre uniquement sur WhatsApp en 2025 ? C'est dépassé.<br>Offre à ton business un site web simple, fluide et pensé pour les réalités du terrain.</p>
+            <button class="cta-button">
+                <span>🎯 JE VEUX MON SITE MAINTENANT</span>
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- POURQUOI SECTION -->
+    <section class="section-bg">
+        <div class="container">
+            <h2 class="section-title">Pourquoi votre business a besoin d'un site e-commerce</h2>
+            <p class="section-subtitle">Arrêtez de perdre des ventes et donnez à votre entreprise l'outil qu'elle mérite</p>
+            <div class="pourquoi-grid">
+                <div class="pourquoi-card">
+                    <h3>Plus de commandes perdues</h3>
+                    <p>Les messages WhatsApp se perdent, les clients oublient. Avec un site, toutes les commandes sont organisées et sauvegardées automatiquement.</p>
+                </div>
+                <div class="pourquoi-card">
+                    <h3>Image professionnelle</h3>
+                    <p>Un site web donne confiance à vos clients. Ils voient que vous êtes un business sérieux et organisé, pas juste un vendeur occasionnel.</p>
+                </div>
+                <div class="pourquoi-card">
+                    <h3>Gagnez du temps précieux</h3>
+                    <p>Fini les répétitions de prix et descriptions. Votre site travaille pour vous 24h/24, même quand vous dormez.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FONCTIONNEMENT SECTION -->
+    <section class="section-dark">
+        <div class="container">
+            <h2 class="section-title">Comment ça marche ?</h2>
+            <p class="section-subtitle">Un système simple et efficace, parfaitement adapté aux réalités africaines</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Client visite votre site</h3>
+                    <p>Il parcourt vos produits comme dans un vrai catalogue en ligne professionnel</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Sélection des articles</h3>
+                    <p>Il ajoute ses produits préférés au panier avec les quantités souhaitées</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Remplit le formulaire</h3>
+                    <p>Nom complet, adresse, commune, produits choisis, date et heure de livraison</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Vous recevez tout</h3>
+                    <p>Toutes les informations arrivent directement dans votre boîte email ou WhatsApp</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Paiement à la livraison</h3>
+                    <p>Le client paye quand il reçoit ses articles, comme vous en avez l'habitude</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVANTAGES SECTION - ICÔNES 3D -->
+    <section class="section-bg">
+        <div class="container">
+            <h2 class="section-title">Les avantages pour votre business</h2>
+            <p class="section-subtitle">Tout ce que vous gagnez en passant à un vrai site e-commerce professionnel</p>
+            <div class="avantages-grid">
+                <div class="avantage-card">
+                    <div class="avantage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+                        </svg>
+                    </div>
+                    <h3>Optimisé mobile</h3>
+                    <p>Vos clients commandent facilement depuis leur téléphone, là où ils passent le plus de temps</p>
+                </div>
+                <div class="avantage-card">
+                    <div class="avantage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 7h-3V6c0-1.1-.9-2-2-2H8C6.9 4 6 4.9 6 6v1H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h3v1c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-1h3c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM8 6h8v1H8V6zm8 12H8v-1h8v1zm4-4h-2v-2h2v2zm0-4h-2V8h2v2z"/>
+                        </svg>
+                    </div>
+                    <h3>Gestion de livraison</h3>
+                    <p>Organisez facilement les livraisons par commune, quartier ou région avec frais adaptés</p>
+                </div>
+                <div class="avantage-card">
+                    <div class="avantage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3>WhatsApp intégré</h3>
+                    <p>Restez en contact direct avec vos clients pour les questions et suivis de commande</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKS SECTION -->
+    <section class="section-dark">
+        <div class="container">
+            <h2 class="section-title">Choisissez votre formule</h2>
+            <p class="section-subtitle">Des solutions adaptées à chaque étape de croissance de votre business</p>
+            <div class="packs-grid">
+                <div class="pack-card">
+                    <h3 class="pack-name">Démarrage</h3>
+                    <div class="pack-price">66 $</div>
+                    <div class="pack-price-cfa">~43 000 CFA</div>
+                    <ul class="pack-features">
+                        <li>Jusqu'à 15 produits</li>
+                        <li>4 pages essentielles</li>
+                        <li>Formulaire de commande simple</li>
+                        <li>Optimisé mobile à 100%</li>
+                        <li>Livraison en 48h</li>
+                    </ul>
+                </div>
+                <div class="pack-card featured">
+                    <div class="pack-badge">PLUS POPULAIRE</div>
+                    <h3 class="pack-name">Business</h3>
+                    <div class="pack-price">99 $</div>
+                    <div class="pack-price-cfa">~65 000 CFA</div>
+                    <ul class="pack-features">
+                        <li>Jusqu'à 35 produits</li>
+                        <li>5 pages complètes</li>
+                        <li>Gestion de stock avancée</li>
+                        <li>Bouton WhatsApp intégré</li>
+                        <li>Interface professionnelle</li>
+                        <li>Support prioritaire</li>
+                    </ul>
+                </div>
+                <div class="pack-card">
+                    <h3 class="pack-name">Premium</h3>
+                    <div class="pack-price">122 $</div>
+                    <div class="pack-price-cfa">~80 000 CFA</div>
+                    <ul class="pack-features">
+                        <li>Produits illimités</li>
+                        <li>10 pages sur mesure</li>
+                        <li>Design exclusif et unique</li>
+                        <li>Tous les avantages Business</li>
+                        <li>Formation personnalisée</li>
+                        <li>Support 7j/7</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJET SECTION -->
+    <section class="section-bg">
+        <div class="container">
+            <h2 class="section-title">Exemple de site réalisé</h2>
+            <p class="section-subtitle">Découvrez un site e-commerce que nous avons créé pour une boutique de cosmétiques</p>
+            
+            <a href="https://fleurdy-cosmetique-tau.vercel.app/" class="project-link" target="_blank">🌐 Voir le site en ligne →</a>
+            
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item">
+                            <img src="https://i.ibb.co/8D4g6TYk/screencapture-fleurdy-cosmetique-tau-vercel-app-2025-11-06-08-44-54.png" alt="Page d'accueil">
+                            <div class="carousel-caption">Page d'accueil moderne et attractive</div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.ibb.co/dwtQF66H/screencapture-fleurdy-cosmetique-tau-vercel-app-product-html-2025-11-06-08-45-42.png" alt="Page produit">
+                            <div class="carousel-caption">Page produit détaillée avec descriptions</div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.ibb.co/WvRdrnL9/screencapture-fleurdy-cosmetique-tau-vercel-app-catalog-html-2025-11-06-08-46-55.png" alt="Catalogue">
+                            <div class="carousel-caption">Catalogue produits organisé et intuitif</div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.ibb.co/RkLVn1rN/screencapture-fleurdy-cosmetique-tau-vercel-app-about-html-2025-11-06-08-48-10.png" alt="À propos">
+                            <div class="carousel-caption">Page "À propos" qui raconte votre histoire</div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.ibb.co/201FNhvR/screencapture-fleurdy-cosmetique-tau-vercel-app-cart-html-2025-11-06-08-47-33.png" alt="Panier">
+                            <div class="carousel-caption">Panier d'achat et processus de commande</div>
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-btn prev">‹</button>
+                        <button class="carousel-btn next">›</button>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <!-- Généré par JavaScript -->
+                </div>
+            </div>
+
+            <div class="temoignages">
+                <div class="temoignage">
+                    <p class="temoignage-text">"Avant, je perdais au moins 3 commandes par jour dans les discussions WhatsApp. Maintenant, tout est organisé et mes ventes ont augmenté de 40% en seulement 2 mois."</p>
+                    <div class="temoignage-auteur">- Marie K., boutique de cosmétiques</div>
+                </div>
+                <div class="temoignage">
+                    <p class="temoignage-text">"Mes clients adorent pouvoir commander facilement sans complications. Le système sans paiement en ligne est parfaitement adapté à notre marché et augmente la confiance."</p>
+                    <div class="temoignage-auteur">- Ahmed D., vente de prêt-à-porter</div>
+                </div>
+                <div class="temoignage">
+                    <p class="temoignage-text">"Site livré en seulement 2 jours ! Maintenant je gère mon business beaucoup plus facilement et je peux me concentrer sur l'expansion plutôt que sur la gestion des commandes."</p>
+                    <div class="temoignage-auteur">- Fatou S., créatrice d'accessoires</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="section-dark">
+        <div class="container">
+            <h2 class="section-title">Prêt à démarrer votre révolution digitale ?</h2>
+            <p class="section-subtitle">Remplissez le formulaire et nous vous contactons dans les 2 heures</p>
+            <div class="form-container">
+                <form id="contact-form" action="https://formspree.io/f/xkgvkyqj" method="POST">
+                    <input type="hidden" name="_subject" value="🚀 NOUVELLE DEMANDE SITE E-COMMERCE AFRICAIN">
+                    
+                    <div class="form-group">
+                        <label for="name">Votre nom complet</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Comment vous appelez-vous ?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Votre numéro WhatsApp</label>
+                        <div class="phone-group">
+                            <select id="country-code" name="country_code" class="form-control country-code" required>
+                                <option value="">Code pays</option>
+                                <option value="+213">Algérie (+213)</option>
+                                <option value="+244">Angola (+244)</option>
+                                <option value="+229">Bénin (+229)</option>
+                                <option value="+267">Botswana (+267)</option>
+                                <option value="+226">Burkina Faso (+226)</option>
+                                <option value="+257">Burundi (+257)</option>
+                                <option value="+238">Cap-Vert (+238)</option>
+                                <option value="+237">Cameroun (+237)</option>
+                                <option value="+236">République centrafricaine (+236)</option>
+                                <option value="+235">Tchad (+235)</option>
+                                <option value="+269">Comores (+269)</option>
+                                <option value="+242">Congo (+242)</option>
+                                <option value="+243">RDC (+243)</option>
+                                <option value="+225">Côte d'Ivoire (+225)</option>
+                                <option value="+253">Djibouti (+253)</option>
+                                <option value="+20">Égypte (+20)</option>
+                                <option value="+240">Guinée équatoriale (+240)</option>
+                                <option value="+291">Érythrée (+291)</option>
+                                <option value="+268">Eswatini (+268)</option>
+                                <option value="+251">Éthiopie (+251)</option>
+                                <option value="+241">Gabon (+241)</option>
+                                <option value="+220">Gambie (+220)</option>
+                                <option value="+233">Ghana (+233)</option>
+                                <option value="+224">Guinée (+224)</option>
+                                <option value="+245">Guinée-Bissau (+245)</option>
+                                <option value="+254">Kenya (+254)</option>
+                                <option value="+266">Lesotho (+266)</option>
+                                <option value="+231">Liberia (+231)</option>
+                                <option value="+218">Libye (+218)</option>
+                                <option value="+261">Madagascar (+261)</option>
+                                <option value="+265">Malawi (+265)</option>
+                                <option value="+223">Mali (+223)</option>
+                                <option value="+222">Mauritanie (+222)</option>
+                                <option value="+230">Maurice (+230)</option>
+                                <option value="+212">Maroc (+212)</option>
+                                <option value="+258">Mozambique (+258)</option>
+                                <option value="+264">Namibie (+264)</option>
+                                <option value="+227">Niger (+227)</option>
+                                <option value="+234">Nigeria (+234)</option>
+                                <option value="+250">Rwanda (+250)</option>
+                                <option value="+239">Sao Tomé-et-Principe (+239)</option>
+                                <option value="+221">Sénégal (+221)</option>
+                                <option value="+248">Seychelles (+248)</option>
+                                <option value="+232">Sierra Leone (+232)</option>
+                                <option value="+252">Somalie (+252)</option>
+                                <option value="+27">Afrique du Sud (+27)</option>
+                                <option value="+211">Soudan du Sud (+211)</option>
+                                <option value="+249">Soudan (+249)</option>
+                                <option value="+255">Tanzanie (+255)</option>
+                                <option value="+228">Togo (+228)</option>
+                                <option value="+216">Tunisie (+216)</option>
+                                <option value="+256">Ouganda (+256)</option>
+                                <option value="+260">Zambie (+260)</option>
+                                <option value="+263">Zimbabwe (+263)</option>
+                            </select>
+                            <input type="tel" id="phone" name="phone" class="form-control phone-number" placeholder="Votre numéro WhatsApp actif" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="business">Type de business</label>
+                        <select id="business" name="business" class="form-control" required>
+                            <option value="">Quel est votre domaine d'activité ?</option>
+                            <option value="mode">Mode et vêtements</option>
+                            <option value="cosmetique">Cosmétiques et beauté</option>
+                            <option value="alimentation">Alimentation et restauration</option>
+                            <option value="electronique">Électronique et high-tech</option>
+                            <option value="artisanat">Artisanat et création</option>
+                            <option value="services">Services et prestations</option>
+                            <option value="autre">Autre domaine</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pack">Formule qui vous intéresse</label>
+                        <select id="pack" name="pack" class="form-control" required>
+                            <option value="">Choisissez votre solution</option>
+                            <option value="starter">Pack Démarrage (66$)</option>
+                            <option value="business">Pack Business (99$)</option>
+                            <option value="premium">Pack Premium (122$)</option>
+                            <option value="sur-mesure">Projet sur mesure</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">🎯 DEMANDER MON SITE MAINTENANT</button>
+                </form>
+                
+                <div id="success-message" class="success-message">
+                    <h3>🎉 FÉLICITATIONS ! Votre demande a été envoyée</h3>
+                    <p>Nous vous contactons dans les 2 heures sur WhatsApp pour finaliser votre projet.</p>
+                    <p><strong>Votre révolution digitale commence maintenant !</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Contactez-nous sur WhatsApp pour toute question - Réponse garantie sous 2 heures</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">© 2024 - Sites E-commerce Africains - Des solutions digitales adaptées au marché local</p>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/242067458011?text=Bonjour,%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20cr%C3%A9ation%20d'un%20site%20e-commerce%20africain%20adapt%C3%A9%20%C3%A0%20mon%20business" class="whatsapp-float" target="_blank">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893-.001-3.189-1.248-6.189-3.515-8.452"/>
+        </svg>
+    </a>
+
+    <script>
+        // CAROUSEL FUNCTIONALITY - SIMPLIFIÉ POUR MOBILE
+        document.addEventListener('DOMContentLoaded', function() {
+            const carouselInner = document.querySelector('.carousel-inner');
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            const indicatorsContainer = document.querySelector('.carousel-indicators');
+            
+            let currentIndex = 0;
+            const totalItems = carouselItems.length;
+            
+            // Create indicators
+            carouselItems.forEach((_, index) => {
+                const indicator = document.createElement('button');
+                indicator.classList.add('indicator');
+                if (index === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => goToSlide(index));
+                indicatorsContainer.appendChild(indicator);
+            });
+            
+            function goToSlide(index) {
+                currentIndex = index;
+                carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+                
+                // Update indicators
+                document.querySelectorAll('.indicator').forEach((indicator, i) => {
+                    indicator.classList.toggle('active', i === currentIndex);
+                });
+            }
+            
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                goToSlide(currentIndex);
+            }
+            
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                goToSlide(currentIndex);
+            }
+            
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            
+            // Auto slide - désactivé sur mobile
+            if (window.innerWidth > 768) {
+                let slideInterval = setInterval(nextSlide, 5000);
+                
+                // Pause on hover
+                const carousel = document.querySelector('.carousel');
+                carousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                carousel.addEventListener('mouseleave', () => {
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+            }
+            
+            // SMOOTH SCROLL SIMPLIFIÉ
+            document.querySelector('.scroll-indicator').addEventListener('click', function() {
+                document.querySelector('.pourquoi').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+            
+            document.querySelector('.hero .cta-button').addEventListener('click', function() {
+                document.querySelector('.formulaire').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+            
+            // FORM SUBMISSION
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const successMessage = document.getElementById('success-message');
+                successMessage.style.display = 'block';
+                this.style.display = 'none';
+                
+                // Submit form
+                fetch(this.action, {
+                    method: 'POST',
+                    body: new FormData(this),
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        console.log('Form submitted successfully');
+                    }
+                }).catch(error => {
+                    console.log('Form submission error:', error);
+                });
+                
+                // Reset form after delay
+                setTimeout(() => {
+                    this.reset();
+                    this.style.display = 'block';
+                    successMessage.style.display = 'none';
+                }, 8000);
+            });
+
+            // GESTION RESPONSIVE SIMPLIFIÉE
+            function handleResize() {
+                // Désactiver les animations complexes sur mobile
+                if (window.innerWidth <= 768) {
+                    document.body.classList.add('mobile');
+                } else {
+                    document.body.classList.remove('mobile');
+                }
+            }
+
+            // Écouter les changements de taille
+            window.addEventListener('resize', handleResize);
+            handleResize(); // Appel initial
+        });
+    </script>
+</body>
+</html>
